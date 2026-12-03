@@ -1,0 +1,5 @@
+
+
+# Checkout local del plugin (repo propio: aisecbox/dsh-audit)
+dsh-aisecbox-audit/
+.npm-cache/

@@ -1,4 +1,4 @@
-# aisecbox-action
+# patch-action
 
 Composite action para aplicar un **plan de parches de dependencias de AiSecBox**
 con `aisecbox-cli` desde cualquier workflow de GitHub Actions, incluidos los
@@ -23,7 +23,7 @@ tests ni build: eso lo hace el workflow que la usa. El patrón recomendado es
 ```yaml
 - name: Apply AiSecBox patch plan
   id: aisecbox
-  uses: aranova/aisecbox-action@v1
+  uses: aisecbox/patch-action@v1
   with:
     plan: https://cloud.service.aranova.cloud/api/v1/aisecbox/cli/patch
   env:
@@ -76,7 +76,7 @@ jobs:
 
       - name: Apply AiSecBox patch plan
         id: aisecbox
-        uses: aranova/aisecbox-action@v1
+        uses: aisecbox/patch-action@v1
         with:
           plan: https://cloud.service.aranova.cloud/api/v1/aisecbox/cli/patch
         env:
@@ -105,7 +105,7 @@ jobs:
           git push --force origin "$BRANCH"
           gh pr create --base "${{ github.ref_name }}" --head "$BRANCH" \
             --title "chore(deps): apply AiSecBox patch plan" \
-            --body "Aplicado con aisecbox-action. Tests verdes en esta rama."
+            --body "Aplicado con patch-action. Tests verdes en esta rama."
 ```
 
 Comandos equivalentes según el stack (los del workflow son tuyos, la action no
@@ -123,7 +123,7 @@ aplicado): los pasos con `if:` se omiten y no se abre PR.
 ## Atajo: que el CLI abra el PR
 
 ```yaml
-- uses: aranova/aisecbox-action@v1
+- uses: aisecbox/patch-action@v1
   with:
     plan: https://cloud.service.aranova.cloud/api/v1/aisecbox/cli/patch
     create_pr: "true"
@@ -202,7 +202,7 @@ CLI imprime cabeceras y payloads: en un repo público esos logs son públicos.
   Usa `workflow_dispatch`, `schedule` o `push` sobre una rama del repo; evita
   `pull_request_target` con código no confiable.
 - **Fija la action por SHA** si te preocupa la cadena de suministro
-  (`uses: aranova/aisecbox-action@<sha>`); `v1` es un tag móvil.
+  (`uses: aisecbox/patch-action@<sha>`); `v1` es un tag móvil.
 - El binario se descarga por HTTPS y la action verifica el SHA-256 publicado en
   `artifacts.json` (si el mirror no publica checksum, avisa y continúa). La
   action no embebe secretos ni compila nada: es `action.yml` más un instalador
